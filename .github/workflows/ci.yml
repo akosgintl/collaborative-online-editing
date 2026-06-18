@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check src tests
+      - name: Type-check
+        run: mypy src
+      - name: Unit tests
+        run: pytest -m "not integration" --cov --cov-report=term-missing
+
+  # Integration runs only where tenant secrets are configured (e.g. a protected
+  # environment or nightly schedule). It self-cleans and skips if unset.
+  integration:
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'workflow_dispatch' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - name: Integration tests
+        run: pytest -m integration
+        env:
+          COLLAB_RUN_INTEGRATION: "1"
+          COLLAB_TENANT_ID: ${{ secrets.COLLAB_TENANT_ID }}
+          COLLAB_CLIENT_ID: ${{ secrets.COLLAB_CLIENT_ID }}
+          COLLAB_CLIENT_SECRET: ${{ secrets.COLLAB_CLIENT_SECRET }}
+          COLLAB_SHAREPOINT_HOST: ${{ secrets.COLLAB_SHAREPOINT_HOST }}
+          COLLAB_SITE_PATH: ${{ secrets.COLLAB_SITE_PATH }}
+          COLLAB_MAIL_SENDER: ${{ secrets.COLLAB_MAIL_SENDER }}
+          COLLAB_TEST_INVITEE: ${{ secrets.COLLAB_TEST_INVITEE }}

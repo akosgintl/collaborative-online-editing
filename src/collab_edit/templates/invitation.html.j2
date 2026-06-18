@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
+<body style="margin:0;padding:0;background:#f4f4f7;font-family:Segoe UI,Arial,sans-serif;color:#1f1f1f;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f7;padding:24px 0;">
+    <tr><td align="center">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:8px;overflow:hidden;">
+        <tr><td style="background:#2b579a;padding:20px 28px;color:#ffffff;font-size:20px;font-weight:600;">
+          📄 Collaborative editing invitation
+        </td></tr>
+        <tr><td style="padding:28px;">
+          <p style="margin:0 0 14px;font-size:15px;">Hi {{ invitee_name }},</p>
+          <p style="margin:0 0 18px;font-size:15px;line-height:1.5;">
+            You've been invited to collaboratively edit the document
+            <strong>{{ document_name }}</strong>. You can edit it together with others
+            in real time — choose whichever option you prefer:
+          </p>
+
+          <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 22px;">
+            <tr><td style="padding:0 0 12px;">
+              <a href="{{ online_url }}"
+                 style="display:inline-block;background:#2b579a;color:#ffffff;text-decoration:none;
+                        padding:12px 22px;border-radius:6px;font-size:15px;font-weight:600;">
+                🌐 Edit in Word for the web
+              </a>
+            </td></tr>
+            <tr><td>
+              <a href="{{ desktop_url }}"
+                 style="display:inline-block;background:#ffffff;color:#2b579a;text-decoration:none;
+                        padding:12px 22px;border-radius:6px;font-size:15px;font-weight:600;
+                        border:1px solid #2b579a;">
+                💻 Open in the Word desktop app
+              </a>
+            </td></tr>
+          </table>
+
+          <p style="margin:0 0 8px;font-size:13px;color:#666;">
+            The desktop button uses a <code>ms-word:</code> link; if it doesn't open
+            automatically, use the web link above (or copy it into your browser):
+          </p>
+          <p style="margin:0 0 18px;font-size:12px;color:#888;word-break:break-all;">{{ online_url }}</p>
+
+          <div style="background:#fff4e5;border:1px solid #ffd8a8;border-radius:6px;padding:14px 16px;">
+            <p style="margin:0;font-size:14px;color:#8a5a00;">
+              ⏰ <strong>Heads up:</strong> editing access is automatically revoked after
+              <strong>{{ deadline }}</strong>. After that the document is archived and removed.
+            </p>
+          </div>
+        </td></tr>
+        <tr><td style="padding:16px 28px;background:#fafafa;color:#999;font-size:12px;">
+          Sent by the collab-edit demo. If you didn't expect this, you can ignore it.
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
